@@ -1,5 +1,10 @@
 # shiny (development version)
 
+## Improvements
+
+* Shiny spends less time queueing and running large batches of observers
+  at the same priority (thanks @greglum).
+
 ## Bug fixes
 
 * After you restart R in RStudio on Posit Workbench, apps you run from the R
