@@ -300,13 +300,15 @@ nearPoints <- function(df, coordinfo, xvar = NULL, yvar = NULL,
   # Track the indices to keep
   keep_idx <- which(keep_rows)
 
-  # Order by distance
-  dists <- dists[keep_idx]
-  keep_idx <- keep_idx[order(dists)]
-
-  # Keep max number of rows
-  if (!is.null(maxpoints) && length(keep_idx) > maxpoints) {
-    keep_idx <- keep_idx[seq_len(maxpoints)]
+  truncate <- !is.null(maxpoints) && length(keep_idx) > maxpoints
+  if (isTRUE(maxpoints == 1)) {
+    # which.min() keeps the first row in a tie, just like order().
+    keep_idx <- keep_idx[which.min(dists[keep_idx])]
+  } else if (!allRows || truncate) {
+    keep_idx <- keep_idx[order(dists[keep_idx])]
+    if (truncate) {
+      keep_idx <- keep_idx[seq_len(maxpoints)]
+    }
   }
 
   if (allRows) {

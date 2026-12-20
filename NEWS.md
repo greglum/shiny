@@ -1,5 +1,10 @@
 # shiny (development version)
 
+## Improvements
+
+* `nearPoints()` avoids sorting all matches when finding the single nearest
+  point on a dense plot (thanks @greglum).
+
 ## Bug fixes
 
 * After you restart R in RStudio on Posit Workbench, apps you run from the R
